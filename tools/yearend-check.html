@@ -178,6 +178,17 @@
           <span class="sub" id="totalSub">세액공제와 소득공제 효과를 합산한 참고치입니다.</span>
         </div>
 
+        <div class="result-actions">
+          <button type="button" class="btn-action-pill primary" data-copy-target="totalCredit" data-copy-message="예상 절감액이 복사되었습니다!">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            절감액 복사
+          </button>
+          <button type="button" class="btn-action-pill" data-share-trigger data-share-title="연말정산 공제 체크기 | 다모아툴" data-share-text="의료비·카드·월세 연말정산 문턱 미리 계산하기">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            공유하기
+          </button>
+        </div>
+
         <div style="margin-top:18px">
           <div class="credit-row"><span>의료비 세액공제</span><b id="medicalCredit">-</b></div>
           <div class="credit-row"><span>신용카드 등 소득공제</span><b id="cardDeduction">-</b></div>
@@ -185,6 +196,21 @@
           <div class="credit-row total"><span>합계</span><b id="totalSum">-</b></div>
         </div>
         <p class="note" style="margin-top:12px">소득공제는 세금을 매기는 기준 금액을 줄이는 방식이라, 실제 절감액은 적용 세율에 따라 달라집니다. 카드 공제액은 추정 한계세율을 곱해 표시했습니다.</p>
+      </div>
+    </div>
+
+    <!-- 자주 찾는 도구 퀵 내비게이션 -->
+    <div class="quick-related-bar">
+      <div class="quick-related-label">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        자주 함께 찾는 생활 툴
+      </div>
+      <div class="quick-related-scroll">
+        <a class="quick-chip" href="salary-calc.html"><span class="icon-mini">💰</span> 연봉 실수령액</a>
+        <a class="quick-chip" href="savings-calc.html"><span class="icon-mini">🪙</span> 예적금 이자</a>
+        <a class="quick-chip" href="loan-calc.html"><span class="icon-mini">🏦</span> 대출이자</a>
+        <a class="quick-chip" href="percent-calc.html"><span class="icon-mini">📊</span> 퍼센트·할인율</a>
+        <a class="quick-chip" href="date-calc.html"><span class="icon-mini">📅</span> D-Day·날짜</a>
       </div>
     </div>
 

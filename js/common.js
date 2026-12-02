@@ -100,22 +100,64 @@
 
   function bindCopyButtons(root) {
     (root || document).addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-copy-target]");
+      var btn = e.target.closest("[data-copy-target], [data-copy-text]");
       if (!btn) return;
+      var msg = btn.getAttribute("data-copy-message") || "복사했어요";
+      if (btn.hasAttribute("data-copy-text")) {
+        copy(btn.getAttribute("data-copy-text"), msg);
+        return;
+      }
       var target = document.getElementById(btn.getAttribute("data-copy-target"));
       if (!target) return;
-      copy(target.value != null ? target.value : target.textContent, btn.getAttribute("data-copy-message") || "복사했어요");
+      var val = target.value != null ? target.value : target.textContent;
+      // 숫자 단위 small 태그 등이 섞인 경우 공백 정리
+      copy(val.replace(/\s+/g, " ").trim(), msg);
+    });
+  }
+
+  /* ---------- 공유 (Web Share API → 클립보드 폴백) ---------- */
+  function share(options) {
+    var opt = options || {};
+    var title = opt.title || document.title;
+    var text = opt.text || "";
+    var url = opt.url || window.location.href;
+
+    if (navigator.share) {
+      return navigator.share({
+        title: title,
+        text: text,
+        url: url
+      }).catch(function (err) {
+        if (err && err.name !== "AbortError") {
+          copy(url, "링크를 복사했어요. 원하는 곳에 공유해 보세요!");
+        }
+      });
+    } else {
+      return copy(url, "링크를 복사했어요. 원하는 곳에 공유해 보세요!");
+    }
+  }
+
+  function bindShareButtons(root) {
+    (root || document).addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-share-trigger]");
+      if (!btn) return;
+      var title = btn.getAttribute("data-share-title") || document.title;
+      var text = btn.getAttribute("data-share-text") || "";
+      var url = btn.getAttribute("data-share-url") || window.location.href;
+      share({ title: title, text: text, url: url });
     });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
     bindCopyButtons(document);
+    bindShareButtons(document);
   });
 
   window.DT = {
     toast: toast,
     copy: copy,
+    share: share,
     num: num,
     won: won,
     el: el

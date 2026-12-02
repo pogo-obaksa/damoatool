@@ -172,6 +172,17 @@
           <span class="sub" id="mainSub">가장 많이 쓰는 상환 방식입니다.</span>
         </div>
 
+        <div class="result-actions">
+          <button type="button" class="btn-action-pill primary" data-copy-target="mainValue" data-copy-message="월 상환액이 복사되었습니다!">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            월 상환액 복사
+          </button>
+          <button type="button" class="btn-action-pill" data-share-trigger data-share-title="대출 이자 계산기 | 다모아툴" data-share-text="원리금균등·원금균등·만기일시 대출이자 비교 계산기">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            결과 공유
+          </button>
+        </div>
+
         <div class="stat-grid">
           <div class="stat"><span class="k">총 상환액</span><span class="v" id="totalPay">-</span></div>
           <div class="stat"><span class="k">총 이자</span><span class="v" id="totalInterest">-</span></div>
@@ -188,6 +199,21 @@
           </div>
           <p class="hint">이름을 비워 두면 안 1, 안 2처럼 자동으로 붙습니다. 최대 5개까지 저장되고, 저장한 조건은 이 브라우저에만 남습니다.</p>
         </div>
+      </div>
+    </div>
+
+    <!-- 자주 찾는 도구 퀵 내비게이션 -->
+    <div class="quick-related-bar">
+      <div class="quick-related-label">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        자주 함께 찾는 생활 툴
+      </div>
+      <div class="quick-related-scroll">
+        <a class="quick-chip" href="savings-calc.html"><span class="icon-mini">🪙</span> 예적금 이자</a>
+        <a class="quick-chip" href="salary-calc.html"><span class="icon-mini">💰</span> 연봉 실수령액</a>
+        <a class="quick-chip" href="unit-conv.html"><span class="icon-mini">📐</span> 평수 ↔ ㎡</a>
+        <a class="quick-chip" href="percent-calc.html"><span class="icon-mini">📊</span> 퍼센트·할인율</a>
+        <a class="quick-chip" href="yearend-check.html"><span class="icon-mini">📋</span> 연말정산 체크</a>
       </div>
     </div>
 

@@ -134,6 +134,17 @@
           <span class="sub" id="tajaaSub">타수는 입력한 글자 수에 한글 평균 2.5타를 곱해 환산합니다.</span>
         </div>
 
+        <div class="result-actions">
+          <button type="button" class="btn-action-pill primary" data-copy-target="tajaaValue" data-copy-message="타수 기록이 복사되었습니다!">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            기록 복사
+          </button>
+          <button type="button" class="btn-action-pill" data-share-trigger data-share-title="한글 타자 속도 측정기 | 다모아툴" data-share-text="내 한글 타자 속도는 몇 타? 지금 바로 측정해보세요!">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            친구에게 도전장
+          </button>
+        </div>
+
         <div class="stat-grid">
           <div class="stat"><span class="k">경과시간</span><span class="v" id="elapsedValue">0.0<em>초</em></span></div>
           <div class="stat"><span class="k">분당 글자수</span><span class="v" id="cpmValue">0<em>자</em></span></div>
@@ -146,6 +157,21 @@
         <div class="tp-actions">
           <button class="btn btn-primary" type="button" id="retryBtn">다시 도전</button>
         </div>
+      </div>
+    </div>
+
+    <!-- 자주 찾는 도구 퀵 내비게이션 -->
+    <div class="quick-related-bar">
+      <div class="quick-related-label">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        심심할 때 함께 해보는 도구
+      </div>
+      <div class="quick-related-scroll">
+        <a class="quick-chip" href="reaction-test.html"><span class="icon-mini">⚡</span> 반응속도 테스트</a>
+        <a class="quick-chip" href="char-count.html"><span class="icon-mini">📝</span> 글자수 세기</a>
+        <a class="quick-chip" href="roulette.html"><span class="icon-mini">🎯</span> 랜덤 룰렛</a>
+        <a class="quick-chip" href="lotto.html"><span class="icon-mini">🎱</span> 로또 번호</a>
+        <a class="quick-chip" href="https://harutest.com" target="_blank" rel="noopener"><span class="icon-mini">🔮</span> 하루테스트</a>
       </div>
     </div>
 

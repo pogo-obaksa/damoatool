@@ -71,12 +71,22 @@
 
   <section class="hero">
     <div class="wrap">
-      <h1>매일 쓰는 작은 도구,<br><em>한곳에 다 모았습니다.</em></h1>
-      <p>특수기호 하나, ㎡ 같은 단위기호 하나 복사하려고, 글자수 세려고, 대출 이자 계산하려고 사이트를 여섯 개씩 옮겨 다니지 마세요. 다모아툴은 회원가입도, 앱 설치도 없이 바로 쓰는 무료 웹툴 17종을 한 페이지에 모았습니다. 계산기와 변환기뿐 아니라 반응속도 테스트, 한글 타자 속도 측정처럼 잠깐 심심풀이로 쓰는 도구도 같이 들어 있습니다.</p>
+      <h1>매일 쓰는 생활 웹툴 17종,<br><em>한곳에서 바로 쓰세요</em></h1>
+      <p>회원가입과 앱 설치 없이 브라우저에서 바로 쓰는 무료 도구 모음입니다. 입력한 모든 데이터는 서버로 전송되지 않고 내 기기 안에서만 안전하게 처리됩니다.</p>
+      
+      <!-- 실시간 도구 검색창 -->
+      <div class="tool-search-wrap">
+        <span class="tool-search-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </span>
+        <input type="search" id="toolSearch" class="tool-search-input" placeholder="필요한 도구를 검색해 보세요 (예: 퍼센트, 대출, 연봉, 글자수, 로또...)" autocomplete="off" aria-label="웹툴 검색">
+        <button type="button" id="toolSearchClear" class="tool-search-clear" aria-label="검색어 지우기">✕</button>
+      </div>
+
       <ul class="hero-points">
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>회원가입 없이 무료</li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>입력값 서버 전송 없음</li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>휴대폰에서도 큰 글씨</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>입력값 서버 전송 없음 (안전)</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>모바일 터치 최적화</li>
       </ul>
     </div>
   </section>
@@ -85,21 +95,26 @@
 
     <div class="section-head" id="tools">
       <div>
-        <h2>무료 웹툴 17종</h2>
-        <p>필요한 도구를 골라 바로 쓰세요. 결과는 모두 내 브라우저에서 계산됩니다.</p>
+        <h2>카테고리별 도구 둘러보기</h2>
+        <p id="toolCountNotice">필요한 도구를 선택하거나 위 검색창에서 바로 찾아보세요.</p>
       </div>
     </div>
 
     <div class="filter-bar">
-      <p class="filter-label">분류로 골라 보기</p>
-      <p class="filter-hint">버튼을 누르면 아래 목록이 그 분류만 보여 줍니다.</p>
+      <p class="filter-label">분류별 모아보기</p>
       <ul class="filters" id="toolFilters" role="group" aria-label="도구 분류 필터">
         <li><button class="chip" type="button" data-filter="all" aria-pressed="true">전체<span class="count">17</span></button></li>
-        <li><button class="chip" type="button" data-filter="text" aria-pressed="false"><span class="dot" aria-hidden="true"></span>텍스트·SNS<span class="count">3</span></button></li>
-        <li><button class="chip" type="button" data-filter="life" aria-pressed="false"><span class="dot" aria-hidden="true"></span>생활·시간<span class="count">8</span></button></li>
         <li><button class="chip" type="button" data-filter="money" aria-pressed="false"><span class="dot" aria-hidden="true"></span>금융·세금<span class="count">4</span></button></li>
         <li><button class="chip" type="button" data-filter="calc" aria-pressed="false"><span class="dot" aria-hidden="true"></span>계산·변환<span class="count">2</span></button></li>
+        <li><button class="chip" type="button" data-filter="text" aria-pressed="false"><span class="dot" aria-hidden="true"></span>텍스트·SNS<span class="count">3</span></button></li>
+        <li><button class="chip" type="button" data-filter="life" aria-pressed="false"><span class="dot" aria-hidden="true"></span>생활·시간<span class="count">8</span></button></li>
       </ul>
+    </div>
+
+    <!-- 검색 결과 없음 안내 -->
+    <div id="noSearchResult" class="no-search-result">
+      <strong>일치하는 도구를 찾지 못했습니다.</strong>
+      <p>다른 단어로 검색하시거나 위 분류 필터에서 도구를 찾아보세요.</p>
     </div>
 
     <div class="tool-grid" id="toolGrid">
@@ -225,6 +240,30 @@
 
     </div>
 
+    <!-- 패밀리 사이트 배너 (생태계 연계) -->
+    <section class="family-sites-wrap" aria-labelledby="familyHead">
+      <div class="family-sites-head">
+        <h3 id="familyHead">함께 둘러보는 패밀리 서비스</h3>
+        <span>회원가입 없이 무료</span>
+      </div>
+      <div class="family-sites-grid">
+        <a class="family-site-card haru" href="https://harutest.com" target="_blank" rel="noopener">
+          <span class="family-site-icon" aria-hidden="true">🔮</span>
+          <div class="family-site-info">
+            <h4>하루테스트 (HaruTest)</h4>
+            <p>팀플 캐릭터·시험기간 공부유형 등 3분 감성 심리테스트 모음</p>
+          </div>
+        </a>
+        <a class="family-site-card poke" href="https://pogo-obaksa.github.io/" target="_blank" rel="noopener">
+          <span class="family-site-icon" aria-hidden="true">⚡</span>
+          <div class="family-site-info">
+            <h4>포켓몬고허브 (오박사)</h4>
+            <p>포켓몬 도감·약점 카운터·실시간 친구추가 코드 공유 게시판</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
     <section class="article">
       <h2>왜 다모아툴인가요</h2>
       <p>인터넷에는 좋은 도구가 많지만, 막상 쓰려면 회원가입을 요구하거나 앱 설치를 권하고, 광고가 화면을 가리는 경우가 많습니다. 다모아툴은 그런 번거로움을 줄이려고 만들었습니다. 브라우저만 있으면 열리고, 17가지 도구가 같은 디자인과 같은 사용법으로 움직입니다. 검색창에 주소를 외울 필요도 없이 홈에서 한 번에 골라 쓰면 됩니다.</p>
@@ -344,18 +383,63 @@
   "use strict";
   var chips = document.querySelectorAll("#toolFilters .chip");
   var cards = document.querySelectorAll("#toolGrid .tool-card");
-  function apply(filter) {
-    for (var i = 0; i < cards.length; i++) {
-      var on = filter === "all" || cards[i].getAttribute("data-cat") === filter;
-      cards[i].style.display = on ? "" : "none";
+  var searchInput = document.getElementById("toolSearch");
+  var searchClear = document.getElementById("toolSearchClear");
+  var noResult = document.getElementById("noSearchResult");
+  var currentFilter = "all";
+
+  function filterCards() {
+    var query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    var visibleCount = 0;
+
+    if (searchClear) {
+      searchClear.classList.toggle("show", query.length > 0);
     }
+
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var cat = card.getAttribute("data-cat");
+      var text = (card.textContent + " " + (card.getAttribute("data-keywords") || "")).toLowerCase();
+
+      var matchCat = currentFilter === "all" || cat === currentFilter;
+      var matchQuery = !query || text.indexOf(query) !== -1;
+
+      if (matchCat && matchQuery) {
+        card.style.display = "";
+        visibleCount++;
+      } else {
+        card.style.display = "none";
+      }
+    }
+
+    if (noResult) {
+      noResult.style.display = visibleCount === 0 ? "block" : "none";
+    }
+  }
+
+  function applyFilter(filter) {
+    currentFilter = filter;
     for (var j = 0; j < chips.length; j++) {
       chips[j].setAttribute("aria-pressed", chips[j].getAttribute("data-filter") === filter ? "true" : "false");
     }
+    filterCards();
   }
+
   for (var k = 0; k < chips.length; k++) {
     chips[k].addEventListener("click", function () {
-      apply(this.getAttribute("data-filter"));
+      applyFilter(this.getAttribute("data-filter"));
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", filterCards);
+  }
+
+  if (searchClear) {
+    searchClear.addEventListener("click", function () {
+      searchInput.value = "";
+      searchInput.focus();
+      filterCards();
     });
   }
 })();
