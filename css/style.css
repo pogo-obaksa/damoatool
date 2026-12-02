@@ -1702,22 +1702,9 @@ td strong {
     padding: 20px 18px;
   }
 
-  .chip {
-    min-height: 52px;
-    padding: 0 15px;
-    font-size: 16.5px;
-    gap: 7px;
-  }
-
-  .chip .count {
-    min-width: 25px;
-    height: 23px;
-    font-size: 13.5px;
-  }
-
   .filter-bar {
-    padding: 14px 14px 16px;
-    border-radius: 18px;
+    padding: 12px 12px 14px;
+    border-radius: 16px;
   }
 
   .btn {
@@ -1821,29 +1808,42 @@ td strong {
 /* ---------- 검색창 (메인) ---------- */
 .tool-search-wrap {
   position: relative;
-  margin: 20px 0 22px;
-}
-
-.tool-search-input {
-  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   height: 56px;
-  padding: 0 46px 0 52px;
-  font-size: 17.5px;
-  font-weight: 600;
-  color: var(--ink);
+  padding: 0 14px 0 18px;
+  margin: 20px 0 22px;
   background: #fff;
   border: 2px solid var(--line-strong);
   border-radius: 16px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
   transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.tool-search-wrap:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px var(--blue-soft), 0 4px 16px rgba(29, 78, 216, 0.12);
+}
+
+.tool-search-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  border: none;
   font-family: inherit;
   box-sizing: border-box;
 }
 
 .tool-search-input:focus {
   outline: none;
-  border-color: var(--blue);
-  box-shadow: 0 0 0 4px var(--blue-soft), 0 4px 16px rgba(29, 78, 216, 0.12);
 }
 
 .tool-search-input::placeholder {
@@ -1852,10 +1852,7 @@ td strong {
 }
 
 .tool-search-icon {
-  position: absolute;
-  left: 18px;
-  top: 50%;
-  transform: translateY(-50%);
+  flex-shrink: 0;
   color: #64748b;
   pointer-events: none;
   display: flex;
@@ -1863,10 +1860,7 @@ td strong {
 }
 
 .tool-search-clear {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
+  flex-shrink: 0;
   width: 28px;
   height: 28px;
   display: none;
@@ -2101,11 +2095,49 @@ td strong {
 }
 
 @media (max-width: 640px) {
-  .tool-search-input {
+  .tool-search-wrap {
     height: 52px;
-    font-size: 16px;
-    padding-left: 46px;
+    padding: 0 12px 0 14px;
+    gap: 8px;
   }
+  .tool-search-input {
+    font-size: 15px;
+  }
+  .tool-search-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* 카테고리 필터 2열 균등 정렬 */
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 0;
+  }
+  .filters li {
+    display: flex;
+    width: 100%;
+  }
+  .filters li:first-child {
+    grid-column: 1 / -1;
+  }
+  .chip {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 10px;
+    font-size: 15.5px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+  .chip .count {
+    min-width: 24px;
+    height: 22px;
+    padding: 0 6px;
+    font-size: 12.5px;
+  }
+
   .btn-action-pill {
     padding: 10px 14px;
     font-size: 14px;
